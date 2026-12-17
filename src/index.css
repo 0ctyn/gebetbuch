@@ -1,0 +1,129 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --canvas-bg: #EFE5D1;
+    --surface-bg: #F7EFE0;
+    --surface-elevated: #FBF5E9;
+    --ink-primary: #1F1812;
+    --ink-muted: #5C4E3E;
+    --accent-gold: #8F681E;
+    --accent-rubric: #8C1D18;
+    --hairline: rgba(110, 82, 42, 0.24);
+  }
+
+  .dark {
+    --canvas-bg: #0E0C0A;
+    --surface-bg: #17130F;
+    --surface-elevated: #1F1914;
+    --ink-primary: #EFE5D5;
+    --ink-muted: #AA9B86;
+    --accent-gold: #C9A24D;
+    --accent-rubric: #B23334;
+    --hairline: rgba(201, 162, 77, 0.22);
+  }
+
+  html {
+    font-family: 'EB Garamond', Georgia, Cambria, serif;
+    background-color: var(--canvas-bg);
+    color: var(--ink-primary);
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--canvas-bg);
+    color: var(--ink-primary);
+    position: relative;
+    overflow-x: hidden;
+  }
+}
+
+.font-gothic {
+  font-family: 'Cinzel', Georgia, serif;
+}
+
+.font-scripture {
+  font-family: 'EB Garamond', Georgia, serif;
+}
+
+.font-mono-num {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Parchment canvas texture layer */
+.parchment-canvas {
+  background-color: #EFE5D1;
+  background-image:
+    linear-gradient(to bottom, rgba(239, 229, 209, 0.84), rgba(239, 229, 209, 0.90)),
+    url('/src/assets/images/parchment_light_texture_1797515915006.jpg');
+  background-size: cover;
+  background-attachment: fixed;
+  background-position: center;
+}
+
+.dark .parchment-canvas {
+  background-color: #0E0C0A;
+  background-image:
+    linear-gradient(to bottom, rgba(14, 12, 10, 0.82), rgba(14, 12, 10, 0.90)),
+    url('/src/assets/images/parchment_dark_texture_1797515914729.jpg');
+  background-size: cover;
+  background-attachment: fixed;
+  background-position: center;
+}
+
+/* Parchment folio surface for prayer cards */
+.parchment-folio {
+  background-color: rgba(248, 241, 226, 0.92);
+  background-image:
+    linear-gradient(135deg, rgba(143, 104, 30, 0.04) 0%, rgba(140, 29, 24, 0.02) 100%),
+    url('/src/assets/images/parchment_light_texture_1797515915006.jpg');
+  background-size: cover;
+  background-blend-mode: soft-light;
+}
+
+.dark .parchment-folio {
+  background-color: rgba(24, 19, 15, 0.92);
+  background-image:
+    linear-gradient(135deg, rgba(201, 162, 77, 0.05) 0%, rgba(158, 42, 43, 0.03) 100%),
+    url('/src/assets/images/parchment_dark_texture_1797515914729.jpg');
+  background-size: cover;
+  background-blend-mode: soft-light;
+}
+
+/* Rubricated gothic drop-cap */
+.drop-cap::first-letter {
+  float: left;
+  font-family: 'Cinzel', Georgia, serif;
+  font-weight: 700;
+  font-size: 3.1rem;
+  line-height: 0.82;
+  padding-top: 0.2rem;
+  padding-right: 0.55rem;
+  color: #8C1D18;
+}
+
+.dark .drop-cap::first-letter {
+  color: #C9A24D;
+}
+
+/* Gothic pointed arch hairline framing */
+.gothic-arch-top {
+  clip-path: polygon(0 18px, 50% 0, 100% 18px, 100% 100%, 0 100%);
+}
+
+/* Safe area bottom padding for Android/iOS PWA */
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

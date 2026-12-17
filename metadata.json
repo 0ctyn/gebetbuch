@@ -1,0 +1,6 @@
+{
+  "name": "Gebetbuch — Lutherische Andacht & Rosenkranz",
+  "description": "Evangelisch-lutherisches Gebetbuch im gotischen Stil mit Stundengebet, evangelischem Rosenkranz, Gemütsgebeten in der Lutherbibel 1912 und täglichen Gebetsbenachrichtigungen.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

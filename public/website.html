@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gebetbuch — Evangelisch-Lutherische Andachts-App für Android</title>
+    <meta
+      name="description"
+      content="Evangelisch-lutherisches Gebetbuch im gotischen Stil mit Stundengebet, evangelischem Rosenkranz, Luthers Katechismen und Lutherbibel 1912."
+    />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #0e0c0a;
+        --surface: #17130f;
+        --ink: #efe5d5;
+        --muted: #aa9b86;
+        --gold: #c9a24d;
+        --rubric: #9e2a2b;
+        --border: rgba(201, 162, 77, 0.24);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background-color: var(--bg);
+        background-image:
+          linear-gradient(to bottom, rgba(14, 12, 10, 0.84), rgba(14, 12, 10, 0.94)),
+          url('/src/assets/images/parchment_dark_texture_1797515914729.jpg');
+        background-size: cover;
+        background-attachment: fixed;
+        color: var(--ink);
+        font-family: 'EB Garamond', Georgia, serif;
+        line-height: 1.65;
+        font-size: 18px;
+      }
+
+      h1, h2, h3, .gothic {
+        font-family: 'Cinzel', Georgia, serif;
+        font-weight: 600;
+        letter-spacing: 0.03em;
+        margin: 0;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .container {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+
+      /* Header */
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: rgba(14, 12, 10, 0.92);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .nav-inner {
+        height: 68px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        white-space: nowrap;
+      }
+
+      .brand img {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 1px solid rgba(201, 162, 77, 0.55);
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+        font-family: 'Cinzel', Georgia, serif;
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      .nav-links a:hover {
+        color: var(--gold);
+      }
+
+      .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: 10px 22px;
+        border-radius: 8px;
+        background: var(--gold);
+        color: #0e0c0a;
+        font-family: 'Cinzel', Georgia, serif;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        white-space: nowrap;
+        transition: opacity 0.18s ease;
+      }
+
+      .btn-primary:hover {
+        opacity: 0.9;
+      }
+
+      .btn-outline {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: 10px 22px;
+        border-radius: 8px;
+        border: 1px solid rgba(201, 162, 77, 0.45);
+        color: var(--ink);
+        font-family: 'Cinzel', Georgia, serif;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.05em;
+        white-space: nowrap;
+      }
+
+      .btn-outline:hover {
+        background: rgba(201, 162, 77, 0.1);
+      }
+
+      /* Hero */
+      .hero {
+        padding: 56px 0 48px;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 40px;
+        align-items: center;
+      }
+
+      .kicker {
+        font-family: 'Cinzel', Georgia, serif;
+        font-size: 12px;
+        color: var(--gold);
+        letter-spacing: 0.08em;
+      }
+
+      .hero h1 {
+        margin-top: 12px;
+        font-size: clamp(2rem, 4vw, 3.25rem);
+        line-height: 1.15;
+        text-wrap: balance;
+      }
+
+      .hero p {
+        margin-top: 18px;
+        font-size: 20px;
+        color: #d6cab7;
+        max-width: 56ch;
+      }
+
+      .hero-actions {
+        margin-top: 28px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+
+      .hero-card {
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        overflow: hidden;
+        background: var(--surface);
+      }
+
+      .hero-card img {
+        width: 100%;
+        aspect-ratio: 16 / 10;
+        object-fit: cover;
+        display: block;
+      }
+
+      .hero-card-caption {
+        padding: 20px 24px;
+        border-top: 1px solid var(--border);
+      }
+
+      .hero-card-caption blockquote {
+        margin: 0;
+        font-style: italic;
+        font-size: 18px;
+      }
+
+      .hero-card-caption cite {
+        display: block;
+        margin-top: 8px;
+        font-style: normal;
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      /* Divider */
+      .divider {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin: 48px 0;
+      }
+
+      .divider::before,
+      .divider::after {
+        content: '';
+        flex: 1;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(201, 162, 77, 0.45), transparent);
+      }
+
+      .divider span {
+        color: var(--gold);
+        font-family: 'Cinzel', Georgia, serif;
+        font-size: 14px;
+      }
+
+      /* Features */
+      .section-head {
+        margin-bottom: 32px;
+      }
+
+      .section-head h2 {
+        margin-top: 8px;
+        font-size: clamp(1.5rem, 2.5vw, 2.15rem);
+      }
+
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+      }
+
+      .card {
+        background: rgba(23, 19, 15, 0.9);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 28px;
+      }
+
+      .card h3 {
+        font-size: 18px;
+        color: var(--ink);
+        margin-bottom: 10px;
+      }
+
+      .card p {
+        margin: 0;
+        font-size: 17px;
+        color: var(--muted);
+      }
+
+      .card-num {
+        font-family: 'Cinzel', Georgia, serif;
+        font-size: 12px;
+        color: var(--gold);
+        margin-bottom: 8px;
+      }
+
+      /* Old Icons Showcase */
+      .grid-4 {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+      }
+
+      .icon-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        overflow: hidden;
+      }
+
+      .icon-card img {
+        width: 100%;
+        aspect-ratio: 3 / 4;
+        object-fit: cover;
+        display: block;
+      }
+
+      .icon-card-body {
+        padding: 16px;
+        border-top: 1px solid var(--border);
+      }
+
+      .icon-card-body h3 {
+        font-size: 15px;
+      }
+
+      .icon-card-body p {
+        margin: 6px 0 0;
+        font-size: 14px;
+        color: var(--muted);
+      }
+
+      /* Android Install Band */
+      .install-band {
+        margin-top: 56px;
+        padding: 40px;
+        border-radius: 14px;
+        border: 1px solid var(--border);
+        background: rgba(23, 19, 15, 0.92);
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 32px;
+        align-items: center;
+      }
+
+      .install-steps {
+        margin: 16px 0 0;
+        padding-left: 20px;
+        color: #d6cab7;
+      }
+
+      .install-steps li {
+        margin-bottom: 8px;
+      }
+
+      .emblem-box {
+        text-align: center;
+      }
+
+      .emblem-box img {
+        width: 168px;
+        height: 168px;
+        border-radius: 28px;
+        border: 1px solid rgba(201, 162, 77, 0.5);
+        object-fit: cover;
+      }
+
+      /* Footer */
+      footer {
+        margin-top: 72px;
+        border-top: 1px solid var(--border);
+        padding: 32px 0;
+        font-size: 15px;
+        color: var(--muted);
+      }
+
+      .footer-inner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      @media (max-width: 960px) {
+        .hero-grid,
+        .install-band {
+          grid-template-columns: 1fr;
+        }
+        .grid-3 {
+          grid-template-columns: 1fr 1fr;
+        }
+        .grid-4 {
+          grid-template-columns: 1fr 1fr;
+        }
+        .nav-links {
+          display: none;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .grid-3,
+        .grid-4 {
+          grid-template-columns: 1fr;
+        }
+        .install-band {
+          padding: 24px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container nav-inner">
+        <a href="/" class="brand">
+          <img
+            src="/src/assets/images/gothic_luther_logo_1797515915678.jpg"
+            alt="Gotische Lutherrose"
+            referrerpolicy="no-referrer"
+          />
+          <span class="gothic" style="font-size: 18px;">Gebetbuch</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Seitennavigation">
+          <a href="#funktionen">Funktionen</a>
+          <a href="#kirchenjahr">Kirchenjahr &amp; Glaube</a>
+          <a href="#android">Android-App</a>
+        </nav>
+
+        <a href="/" class="btn-primary">App öffnen</a>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <div class="hero-grid">
+          <div>
+            <div class="kicker">Soli Deo Gloria · Lutherbibel 1912</div>
+            <h1>Evangelisch-Lutherisches Gebetbuch für den Alltag</h1>
+            <p>
+              Ein stilles gotisches Andachtsbuch für Android und Browser: mit anpassbarer Gebetsdauer, christozentrischem Rosenkranz, Latein samt deutscher Übersetzung, Bibelleseplan, zwölf lutherischen Schriften, „Woran wir glauben“ und Festtags-Erzählungen.
+            </p>
+            <div class="hero-actions">
+              <a href="/" class="btn-primary">Jetzt beten &amp; App starten</a>
+              <a href="#android" class="btn-outline">Für Android installieren</a>
+            </div>
+          </div>
+
+          <div class="hero-card">
+            <img
+              src="/src/assets/images/selk_st_johannis_bleckmar_altar.jpg"
+              alt="Altarraum der St.-Johannis-Kirche (SELK) in Bleckmar"
+              referrerpolicy="no-referrer"
+            />
+            <div class="hero-card-caption">
+              <blockquote>
+                „Der HERR ist mein Hirte; mir wird nichts mangeln.“
+              </blockquote>
+              <cite>St.-Johannis-Kirche (SELK), Bleckmar · Psalm 23,1</cite>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="divider" aria-hidden="true"><span>✦</span></div>
+
+      <section id="funktionen">
+        <div class="section-head">
+          <div class="kicker">Inhalt &amp; Ordnung</div>
+          <h2>Sechs Säulen lutherischer Hausandacht</h2>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="card-num">01. Tagzeiten &amp; Dauer</div>
+            <h3>Tägliches Stundengebet</h3>
+            <p>
+              Wähle flexibel zwischen Kurz- (2 Min.), Standard- (5 Min.) und Vollform (10 Min.) mit Lutherbibel 1912, Kreuzzeichen sowie Latein mit direkter deutscher Übersetzung.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-num">02. Zweite Gebetsweise</div>
+            <h3>Christozentrischer Rosenkranz</h3>
+            <p>
+              Eigenständige Perlenandacht (getrennt vom Gebetsmenü): 1, 3 oder 5 Gesätze ohne Marienanrufung — mit Jesusgebet, Agnus Dei oder Kyrie sowie LA + DE.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-num">03. Schriften &amp; Bibelplan</div>
+            <h3>12 Bücher &amp; Bibelleseplan</h3>
+            <p>
+              Katechismen, Confessio Augustana, De Servo Arbitrio, Konkordienformel und Arndt mit automatischer Lesestands-Speicherung sowie flexiblem Tage-Bibelleseplan.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-num">04. Bekenntnis</div>
+            <h3>Woran wir glauben</h3>
+            <p>
+              Klare Zusammenfassung des lutherischen Bekenntnisses (Allein Christus, Gnade, Glaube, Schrift, Taufe &amp; Abendmahl) samt Apostolikum und Nizänum.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-num">05. Kirchenjahr</div>
+            <h3>Festtags-Erzählungen</h3>
+            <p>
+              Szenische Andachtsreisen direkt am jeweiligen Feiertag zu Advent, Weihnachten, Epiphanias, Karfreitag, Ostern, Himmelfahrt, Pfingsten und Reformation.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-num">06. Etymologie, Wecker &amp; SELK</div>
+            <h3>Wortgeschichte &amp; Spendenmenü</h3>
+            <p>
+              Rein deutsche Wortgeschichte (Etymologie) für alte Bibelwörter, tägliche Gebetswecker sowie ein eigenes Spendenmenü für die SELK.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <div class="divider" aria-hidden="true"><span>✦</span></div>
+
+      <section id="kirchenjahr">
+        <div class="section-head">
+          <div class="kicker">Erzählmodus zum Kirchenjahr</div>
+          <h2>Heilsgeschichte im Lauf der Christlichen Feste</h2>
+        </div>
+
+        <div class="grid-4">
+          <article class="icon-card">
+            <img
+              src="/src/assets/images/selk_immanuelskirche_stuttgart.jpg"
+              alt="Immanuelskirche (SELK) in Stuttgart"
+              referrerpolicy="no-referrer"
+            />
+            <div class="icon-card-body">
+              <h3>Advent &amp; Weihnachten</h3>
+              <p>Immanuelskirche (SELK), Stuttgart · Lukas 2,10–14</p>
+            </div>
+          </article>
+
+          <article class="icon-card">
+            <img
+              src="/src/assets/images/selk_heilig_kreuz_berlin_wilmersdorf.jpg"
+              alt="Kirche Zum Heiligen Kreuz (SELK) in Berlin-Wilmersdorf"
+              referrerpolicy="no-referrer"
+            />
+            <div class="icon-card-body">
+              <h3>Karfreitag</h3>
+              <p>Kirche Zum Heiligen Kreuz (SELK), Berlin-Wilmersdorf · Joh 19,30</p>
+            </div>
+          </article>
+
+          <article class="icon-card">
+            <img
+              src="/src/assets/images/selk_zionskirche_soltau_ext.jpg"
+              alt="Zionskirche (SELK) in Soltau"
+              referrerpolicy="no-referrer"
+            />
+            <div class="icon-card-body">
+              <h3>Ostern &amp; Himmelfahrt</h3>
+              <p>Zionskirche (SELK), Soltau · 1. Korinther 15,57</p>
+            </div>
+          </article>
+
+          <article class="icon-card">
+            <img
+              src="/src/assets/images/selk_dreieinigkeitskirche_berlin_steglitz.jpg"
+              alt="Dreieinigkeitskirche (SELK) in Berlin-Steglitz"
+              referrerpolicy="no-referrer"
+            />
+            <div class="icon-card-body">
+              <h3>Pfingsten &amp; Reformation</h3>
+              <p>Dreieinigkeitskirche (SELK), Berlin-Steglitz · Römer 3,28</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="android" class="install-band">
+        <div>
+          <div class="kicker">Android Progressive Web App</div>
+          <h2 style="margin-top: 8px; font-size: 26px;">Als eigenständige App nutzen</h2>
+          <p style="margin-top: 12px; color: var(--muted);">
+            Das Gebetbuch funktioniert vollständig offline auf deinem Smartphone. Alle Psalmen, Katechismen, Gebete und der Rosenkranz werden sicher auf dem Gerät gespeichert.
+          </p>
+          <ol class="install-steps">
+            <li>Öffne die Web-App in Chrome auf deinem Android-Gerät.</li>
+            <li>Tippe auf „App installieren“ oder im Menü auf „Zum Startbildschirm hinzufügen“.</li>
+            <li>Aktiviere im Reiter „Wecker &amp; App“ deine täglichen Gebetszeiten.</li>
+          </ol>
+          <div class="hero-actions">
+            <a href="/" class="btn-primary">Zur Gebetbuch-App</a>
+          </div>
+        </div>
+
+        <div class="emblem-box">
+          <img
+            src="/src/assets/images/gothic_luther_logo_1797515915678.jpg"
+            alt="App-Symbol Lutherrose"
+            referrerpolicy="no-referrer"
+          />
+          <p style="margin-top: 12px; font-size: 14px; color: var(--muted);">
+            Gotisches App-Symbol für den Startbildschirm
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container footer-inner">
+        <span class="gothic" style="color: var(--ink);">Soli Deo Gloria</span>
+        <span>Gebetbuch · Evangelisch-Lutherische Andacht &amp; Schriften in der Lutherbibel 1912</span>
+        <a href="/" style="color: var(--gold);">Zur Anwendung &rarr;</a>
+      </div>
+    </footer>
+  </body>
+</html>
